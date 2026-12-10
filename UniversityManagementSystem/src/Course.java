@@ -1,12 +1,13 @@
 import java.util.Arrays;
+import java.util.Scanner;
 
 public class Course {
     private String courseCode;
     private String courseName;
     private Professor professor;
-    private Student [] students = new Student[0];
+    private Student[] students = new Student[0];
 
-    public Course(String courseCode, String courseName, Professor professor){
+    public Course(String courseCode, String courseName, Professor professor) {
         this.courseCode = courseCode;
         this.courseName = courseName;
         this.professor = professor;
@@ -44,9 +45,26 @@ public class Course {
         this.students = students;
     }
 
+    public void addStudents(Scanner sc, Student student) {//Yeniden baxarsan buna.AddsutdentS deyir student yox
+        Student[] newStudents = Arrays.copyOf(students, students.length + 1);
+
+        newStudents[newStudents.length - 1] = student;
+        this.students = newStudents;
+    }
+
+    public void calculateCourseGPA(Student[] students) {
+        double total = 0.0;
+
+        for (int i = 0; i < students.length; i++) {
+            total += students[i].calculateStudentGPA();
+        }
+        double gpa = total / students.length;
+        System.out.println("Course gpa: " + gpa);
+    }
+
     @Override
     public String toString() {
-        return  "courseCode: " + courseCode + ", courseName: " + courseName +
+        return "courseCode: " + courseCode + ", courseName: " + courseName +
                 ", professor: " + professor + ", students: " + Arrays.toString(students);
     }
 }

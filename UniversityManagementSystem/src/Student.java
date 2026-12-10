@@ -1,12 +1,12 @@
 import java.util.Arrays;
 import java.util.Scanner;
 
-public class Student extends Person{
+public class Student extends Person {
     private String major;
-    private Course [] courses = new Course[0];
-    private double [] grades = new double[0];
+    private Course[] courses = new Course[0];
+    private double[] grades = new double[0];
 
-    public Student(String name, int age, String Id, String major){
+    public Student(String name, int age, String Id, String major) {
         super(name, age, Id);
         this.major = major;
     }
@@ -27,29 +27,27 @@ public class Student extends Person{
         this.courses = courses;
     }
 
-    public double [] getGrades() {
+    public double[] getGrades() {
         return grades;
     }
 
     public void setGrades(double[] grades) {
         this.grades = grades;
     }
-    public void enrollCourse(Scanner sc, Course course){
-        System.out.println("Please input courseCode you would like to enroll: ");
-        String inputedCourseCode = sc.nextLine();
 
-        for (int i = 0; i < courses.length; i++){
-            if(inputedCourseCode.equals(courses[i].getCourseCode())){
-                System.out.println("This student already enrolled");
-                return;
-            }else{
-                Course[] newCourses = Arrays.copyOf(courses,courses.length + 1);
-                newCourses[newCourses.length - 1] = course;
-
-            }
+    public double calculateStudentGPA() {
+        if (grades.length == 0) {
+            System.out.println("There is no any grade");
+            return 0;
         }
-    }
 
+        double sum = 0;
+        for (int i = 0; i < grades.length; i++) {
+            sum += grades[i];
+        }
+        double gpa = sum / grades.length;
+        return gpa;
+    }
 
 
     @Override
@@ -62,5 +60,5 @@ public class Student extends Person{
 /*Student (Extends Person)
 Represents university students with academic attributes.
 - Fields: `major`, `courses` (array), `grades` (array)
-- Methods: Enroll in courses, update grades (overloaded), calculate Student GPA
+- Methods: Enroll in courses, update grades (overloaded), calculate Student GPA(yazmisam)
 */
