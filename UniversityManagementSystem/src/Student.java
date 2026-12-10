@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.Scanner;
 
 public class Student extends Person{
     private String major;
@@ -33,6 +34,23 @@ public class Student extends Person{
     public void setGrades(double[] grades) {
         this.grades = grades;
     }
+    public void enrollCourse(Scanner sc, Course course){
+        System.out.println("Please input courseCode you would like to enroll: ");
+        String inputedCourseCode = sc.nextLine();
+
+        for (int i = 0; i < courses.length; i++){
+            if(inputedCourseCode.equals(courses[i].getCourseCode())){
+                System.out.println("This student already enrolled");
+                return;
+            }else{
+                Course[] newCourses = Arrays.copyOf(courses,courses.length + 1);
+                newCourses[newCourses.length - 1] = course;
+
+            }
+        }
+    }
+
+
 
     @Override
     public String toString() {

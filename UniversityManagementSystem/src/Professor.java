@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.Scanner;
 
 public class Professor extends Person{
     private String department;
@@ -23,6 +24,32 @@ public class Professor extends Person{
 
     public void setSubjects(String[] subjects) {
         this.subjects = subjects;
+    }
+
+    public void addSubject(Scanner sc){
+        System.out.println("How many subjects would you like to add:");
+        int subjectCount = sc.nextInt();
+        sc.nextLine();
+
+        String [] newSubjects = new String[subjects.length + subjectCount];
+
+        for(int i = 0; i < subjects.length; i++){
+            newSubjects[i] = subjects[i];
+        }
+
+        for (int i = subjects.length; i < newSubjects.length; i++){
+            System.out.println("Please input subject name which you would like to add:");
+            String subjectName = sc.nextLine();
+            newSubjects[i] = subjectName;
+        }
+        this.subjects = newSubjects;
+    }
+
+    public void getSubjectList(){
+        for (int i = 0; i < subjects.length;i++){
+            System.out.println("All subjects: ");
+            System.out.println(subjects[i] + " ");
+        }
     }
 
     @Override
