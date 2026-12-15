@@ -35,6 +35,10 @@ public class Student extends Person {
         this.grades = grades;
     }
 
+    public void updateGrades(){
+
+    }
+
     public double calculateStudentGPA() {
         if (grades.length == 0) {
             System.out.println("There is no any grade");
