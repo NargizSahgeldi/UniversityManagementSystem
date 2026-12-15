@@ -47,8 +47,8 @@ public class University {
             System.out.println("There is no any person");
             return;
         }
+        System.out.println("All people:");
         for (int i = 0; i < people.length; i++){
-            System.out.println("All people:");
             System.out.println(people[i] + " ");
         }
     }
