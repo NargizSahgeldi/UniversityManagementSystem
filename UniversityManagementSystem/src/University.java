@@ -3,10 +3,10 @@ import java.util.Scanner;
 
 public class University {
     private String uniName;
-    private Person [] people = new Person[0];
-    private Course [] courses = new Course[0];
+    private Person[] people = new Person[0];
+    private Course[] courses = new Course[0];
 
-    public University(String uniName){
+    public University(String uniName) {
         this.uniName = uniName;
     }
 
@@ -18,40 +18,110 @@ public class University {
         this.uniName = uniName;
     }
 
-    public Person searchBYID(Scanner sc){
+    public Person searchPersonByID(Scanner sc) {
         System.out.println("Please input person ID:");
         String inputID = sc.nextLine();
 
-        for (int i = 0; i < people.length; i++){
-            if (inputID.equals(people[i].getId())){
+        for (int i = 0; i < people.length; i++) {
+            if (inputID.equals(people[i].getId())) {
                 return people[i];
             }
-        }return null;
+        }
+        return null;
     }
 
-    public Course searchCourseByCourseCode(Scanner sc){
+    public Student studentRegistration(Scanner sc) {
+        System.out.println("Please input student's name:");
+        String stName = sc.nextLine();
+
+        System.out.println("Please input student's age:");
+        int stAge = sc.nextInt();
+        sc.nextLine();
+
+        System.out.println("Please input student's ID:");
+        String stID = sc.nextLine();
+
+        System.out.println("Please input student's major:");
+        String stMajor = sc.nextLine();
+
+        Student student = new Student(stName, stAge, stID, stMajor);
+        return student;
+    }
+
+    public Professor professorRegistration(Scanner sc) {
+        System.out.println("Please input professor's name:");
+        String prName = sc.nextLine();
+
+        System.out.println("Please input professor's age:");
+        int prAge = sc.nextInt();
+        sc.nextLine();
+
+        System.out.println("Please input professor's id:");
+        String prID = sc.nextLine();
+
+        System.out.println("Please input professor's department:");
+        String prDepartment = sc.nextLine();
+
+        Professor professor = new Professor(prName, prAge, prID, prDepartment);
+        return professor;
+    }
+
+    public Course searchCourseByCourseCode(Scanner sc) {
         System.out.println("Please input course code:");
         String inputCourseCode = sc.nextLine();
 
 
-        for (int i = 0; i < courses.length; i++){
-            if (inputCourseCode.equals(courses[i].getCourseCode())){
+        for (int i = 0; i < courses.length; i++) {
+            if (inputCourseCode.equals(courses[i].getCourseCode())) {
                 return courses[i];
             }
         }
         return null;
     }
 
-    public void displayAllPeople(){
-        if(people.length == 0){
+    public void displayAllPeople() {
+        if (people.length == 0) {
             System.out.println("There is no any person");
             return;
         }
         System.out.println("All people:");
-        for (int i = 0; i < people.length; i++){
+        for (int i = 0; i < people.length; i++) {
             System.out.println(people[i] + " ");
         }
     }
+
+    public void addPeople(Scanner sc) {
+        System.out.println("How many person would you like to add?");
+        int add = sc.nextInt();
+        sc.nextLine();
+
+        Person[] newPeople = new Person[people.length + add];
+
+        for (int i = 0; i < people.length; i++) {
+            newPeople[i] = people[i];
+        }
+
+        for (int i = people.length; i < newPeople.length; i++) {
+            while (true) {
+                System.out.println("Which person would you like to add?Student or Professor?");
+                String choice = sc.nextLine();
+
+                if (choice.equalsIgnoreCase("Student")) {
+                    Student student = studentRegistration(sc);
+                    newPeople[i] = student;
+                    break;
+                } else if (choice.equalsIgnoreCase("Professor")) {
+                    Professor professor = professorRegistration(sc);
+                    newPeople[i] = professor;
+                    break;
+                } else {
+                    System.out.println("There is no such choice");
+                }
+            }
+        }
+        this.people = newPeople;
+    }
+
     @Override
     public String toString() {
         return "University name: " + uniName + ", people: " + Arrays.toString(people) +
@@ -62,5 +132,5 @@ public class University {
 /*University
 Central management class coordinating the entire system.
 - Fields: `name`, `people` (array), `courses` (array)
-- Methods: Add people/courses, display all people, search by ID/course code
+- Methods: Add people/courses, display all people +, search by ID/course code +
 */
