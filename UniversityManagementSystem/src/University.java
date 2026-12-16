@@ -91,11 +91,11 @@ public class University {
     }
 
     public void addPeople(Scanner sc) {
-        System.out.println("How many person would you like to add?");
-        int add = sc.nextInt();
+        System.out.println("How many people would you like to add?");
+        int personCount = sc.nextInt();
         sc.nextLine();
 
-        Person[] newPeople = new Person[people.length + add];
+        Person[] newPeople = new Person[people.length + personCount];
 
         for (int i = 0; i < people.length; i++) {
             newPeople[i] = people[i];
@@ -103,19 +103,27 @@ public class University {
 
         for (int i = people.length; i < newPeople.length; i++) {
             while (true) {
-                System.out.println("Which person would you like to add?Student or Professor?");
+                System.out.println("Which person would you like to add?Student or Professor:");
                 String choice = sc.nextLine();
 
-                if (choice.equalsIgnoreCase("Student")) {
-                    Student student = studentRegistration(sc);
-                    newPeople[i] = student;
-                    break;
-                } else if (choice.equalsIgnoreCase("Professor")) {
-                    Professor professor = professorRegistration(sc);
-                    newPeople[i] = professor;
-                    break;
+                if (choice.equalsIgnoreCase("Student") ||
+                        choice.equalsIgnoreCase("Professor")) {
+                    Person person = searchPersonByID(sc);
+
+                    if (person != null) {
+                        System.out.println("This person already exits");
+                        continue;
+                    }
+
+                    if (choice.equalsIgnoreCase("Student")) {
+                        newPeople[i] = studentRegistration(sc);
+                        break;
+                    } else if (choice.equalsIgnoreCase("Professor")) {
+                        newPeople[i] = professorRegistration(sc);
+                        break;
+                    }
                 } else {
-                    System.out.println("There is no such choice");
+                    System.out.println("There is no such choice.Please input Student or Professor");
                 }
             }
         }
