@@ -66,19 +66,6 @@ public class University {
         return professor;
     }
 
-    public Course searchCourseByCourseCode(Scanner sc) {
-        System.out.println("Please input course code:");
-        String inputCourseCode = sc.nextLine();
-
-
-        for (int i = 0; i < courses.length; i++) {
-            if (inputCourseCode.equals(courses[i].getCourseCode())) {
-                return courses[i];
-            }
-        }
-        return null;
-    }
-
     public void displayAllPeople() {
         if (people.length == 0) {
             System.out.println("There is no any person");
@@ -129,6 +116,53 @@ public class University {
         }
         this.people = newPeople;
     }
+
+    public Course searchCourseByCourseCode(String courseCode) {
+
+        for (int i = 0; i < courses.length; i++) {
+            if (courseCode.equals(courses[i].getCourseCode())) {
+                return courses[i];
+            }
+        }
+        return null;
+    }
+
+    public Course courseDetails(Scanner sc){
+        System.out.println("Please input course code:");
+        String inputCourseCode = sc.nextLine();
+
+        System.out.println("Please input course name:");
+        String inputCourseName = sc.nextLine();
+
+        System.out.println("Please input Professor id:");
+        String professorId = sc.nextLine();
+
+
+    }
+
+    public void addCourses(Scanner sc){
+        System.out.println("How many courses would you like to add?");
+        int courseCount = sc.nextInt();
+        sc.nextLine();
+
+        Course [] newCourses = new Course[courses.length + courseCount];
+
+        for (int i = 0; i <courses.length; i++){
+            newCourses[i] = courses[i];
+        }
+
+        for (int i = courses.length;i < newCourses.length;i++){
+            Course course = searchCourseByCourseCode(sc);
+
+            if(course != null){
+                System.out.println("The course with this course code already exits");
+            }
+            newCourses[i] = courseDetails(sc);
+        }
+
+
+    }
+
 
     @Override
     public String toString() {

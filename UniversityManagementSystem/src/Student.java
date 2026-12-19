@@ -35,8 +35,22 @@ public class Student extends Person {
         this.grades = grades;
     }
 
-    public void updateGrades(){
+    public void enrollInCourse(Scanner sc, University university) {
+        System.out.println("Please input course code you would like to enroll in:");
+        String inputtedCourseCode = sc.nextLine();
 
+        Course course = university.searchCourseByCourseCode(inputtedCourseCode);
+
+        if (course != null) {
+            Student[] students = course.getStudents();
+            Student[] newStudents = Arrays.copyOf(students, students.length + 1);
+            newStudents[newStudents.length - 1] = this;
+            course.setStudents(newStudents);
+
+            System.out.println("Student successfully enrolled to the course: " + course.getCourseCode() + "-" + course.getCourseName());
+        }else {
+            System.out.println("Course not found");
+        }
     }
 
     public double calculateStudentGPA() {
